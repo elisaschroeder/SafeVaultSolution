@@ -1,0 +1,43 @@
+Copilot did most of the heavy lifting. I just supervised, lol.
+
+SafeVaultSolution - A solution comprised of the 2 following projects:
+
+	SafeVaultApp - A secure ASP.NET Core Razor Pages application with SQL Server database integration for user authentication.
+	To run: dotnet run
+
+	SafeVaultApp.Tests - The automated tests project containing 42 tests.
+	To run: dotnet test
+
+## Technologies Used
+- ASP.NET Core 9.0 (Razor Pages)
+- Entity Framework Core 9.0
+- SQL Server Express
+- Microsoft.Data.SqlClient
+- Bootstrap 5 (UI Framework)
+
+SQL Server Express Connection String:
+Server=localhost\\SQLEXPRESS;Database=SafeVaultDb;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true
+
+Running the application will build the solution and create the database with 2 user accounts:
+
+| Username  | Password   |
+|-----------|------------|
+| testuser  | Test123$   |
+| admin     | Admin123$  |
+
+If database not created run:
+    dotnet ef database update
+
+
+Important documents:
+--------------------
+OWASP_SUMMARY.md:
+    Contains the OWASP Top 10 2021 Implementation Summary.
+OWASP_COMPLIANCE.md:
+    The Full Compliance report.
+SECURITY.md:
+    Existing security documentation
+README.md:
+    Updated with OWASP compliance info.
+README_TESTS.md
+    Test documentation

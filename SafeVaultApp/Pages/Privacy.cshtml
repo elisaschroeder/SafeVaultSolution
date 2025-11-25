@@ -1,0 +1,64 @@
+﻿@page
+@model PrivacyModel
+@{
+    ViewData["Title"] = "User Dashboard";
+}
+
+<div class="container mt-5">
+    <h1>@ViewData["Title"]</h1>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.CurrentUsername))
+    {
+        <div class="card mt-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Welcome, @Model.CurrentUsername!</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Username:</strong> @Model.CurrentUsername</p>
+                <p><strong>Role:</strong> @Model.CurrentRole</p>
+                <p><strong>Login Time:</strong> @Model.LoginTime</p>
+                
+                @if (Model.CurrentRole == "Admin")
+                {
+                    <a href="/AdminDashboard" class="btn btn-primary mt-3">Go to Admin Dashboard</a>
+                }
+                
+                <form method="post" asp-page-handler="Logout" class="d-inline">
+                    <button type="submit" class="btn btn-danger mt-3">Logout</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">Privacy Policy</h5>
+            </div>
+            <div class="card-body">
+                <p>Your privacy is important to us. This application implements:</p>
+                <ul>
+                    <li><strong>Secure Authentication:</strong> Passwords are hashed using SHA256 (upgradable to BCrypt/Argon2)</li>
+                    <li><strong>Account Lockout:</strong> Protection against brute force attacks (5 failed attempts, 15-minute lockout)</li>
+                    <li><strong>Session Security:</strong> HttpOnly, Secure, and SameSite cookies</li>
+                    <li><strong>CSRF Protection:</strong> Anti-forgery tokens on all forms</li>
+                    <li><strong>Security Logging:</strong> All authentication events are logged for audit purposes</li>
+                    <li><strong>Role-Based Access:</strong> Admin and User roles control access to different features</li>
+                </ul>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning mt-4">
+            <h4>Not Logged In</h4>
+            <p>Please <a href="/">log in</a> to access this page.</p>
+        </div>
+    }
+</div>

@@ -1,0 +1,90 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">SafeVault Login</h1>
+    <p>Secure authentication with SQL database</p>
+    
+    @if (Model.IsLoggedIn)
+    {
+        <div class="alert alert-success mt-3">
+            <strong>Welcome, @Model.CurrentUsername!</strong> (Role: @Model.UserRole)
+            <br/>
+            <div class="mt-3">
+                @if (Model.UserRole == "Admin")
+                {
+                    <a href="/AdminDashboard" class="btn btn-primary me-2">
+                        <i class="bi bi-speedometer2"></i> Go to Admin Dashboard
+                    </a>
+                }
+                else
+                {
+                    <a href="/Privacy" class="btn btn-primary me-2">
+                        <i class="bi bi-person-circle"></i> Go to My Dashboard
+                    </a>
+                }
+                <form method="post" asp-page-handler="Logout" class="d-inline">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.IsLoggedIn)
+{
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <form method="post" class="mt-4" asp-antiforgery="true">
+                <!-- OWASP A01:2021 - Broken Access Control: CSRF Token -->
+                @Html.AntiForgeryToken()
+            
+            <div class="mb-3">
+                <label for="Username" class="form-label">Username:</label>
+                <!-- OWASP A03:2021 - Injection: Input validation -->
+                <input type="text" 
+                       id="Username" 
+                       name="Username" 
+                       asp-for="Username" 
+                       class="form-control" 
+                       required 
+                       maxlength="50" 
+                       minlength="3"
+                       pattern="[a-zA-Z0-9@@##$$]+"
+                       title="Only letters, numbers, @@, ##, and $$ are allowed"
+                       autocomplete="username">
+                <span asp-validation-for="Username" class="text-danger"></span>
+            </div>
+            
+            <div class="mb-3">
+                <label for="Password" class="form-label">Password:</label>
+                <!-- OWASP A07:2021 - Identification and Authentication Failures -->
+                <input type="password" 
+                       id="Password" 
+                       name="Password" 
+                       asp-for="Password" 
+                       class="form-control" 
+                       required 
+                       maxlength="100" 
+                       minlength="3"
+                       autocomplete="current-password">
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Login</button>
+
+            @if (TempData["Message"] != null)
+            {
+                <div class="alert alert-info mt-3">
+                    @TempData["Message"]
+                </div>
+            }
+        </form>
+    </div>
+</div>
+}
